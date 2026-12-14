@@ -60,115 +60,203 @@
     position: fixed;
     inset: 0;
     z-index: 95;
-    background: var(--hero-grad);
+    background: linear-gradient(160deg, #0B2A5B 0%, #123E7C 45%, #1D6FB8 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 16px calc(70px + env(safe-area-inset-bottom, 0px));
+    padding: 18px 16px calc(70px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
+    overflow-x: hidden;
   }
+  .auth-screen::before, .auth-screen::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+  }
+  .auth-screen::before {
+    width: 340px; height: 340px; top: -110px; right: -90px;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.28), rgba(255,255,255,0) 65%);
+    animation: authFloat 9s ease-in-out infinite;
+  }
+  .auth-screen::after {
+    width: 280px; height: 280px; bottom: -90px; left: -80px;
+    background: radial-gradient(circle at 35% 35%, rgba(245,124,0,.35), rgba(245,124,0,0) 65%);
+    animation: authFloat 11s ease-in-out infinite reverse;
+  }
+  @keyframes authFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(22px) } }
+  @keyframes authFadeUp { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes authSpin { to { transform: rotate(360deg) } }
+  @keyframes authPulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
 
-  .auth-screen.hidden {
-    display: none;
-  }
+  .auth-screen.hidden { display: none; }
 
   .auth-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 22px;
-    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 2;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(3,20,50,.45);
     width: 100%;
-    max-width: 410px;
-    padding: 24px 20px;
+    max-width: 420px;
+    padding: 30px 24px 24px;
     margin: auto;
+    animation: authFadeUp .55s cubic-bezier(.22,.9,.32,1) both;
   }
+  body.dark-mode .auth-card { background: var(--bg-card); }
 
-  .auth-brand-top {
-    text-align: center;
-    margin-bottom: 16px;
+  .auth-brand-top { text-align: center; margin-bottom: 20px; animation: authFadeUp .55s .05s both; }
+  .auth-logo-badge {
+    width: 74px; height: 74px; margin: 0 auto 10px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #123E7C, #1D6FB8);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(18,62,124,.35);
+    animation: authPulse 3.2s ease-in-out infinite;
   }
-
-  .anwar-logo-stack {
-    line-height: 0.92;
-    user-select: none;
-    display: inline-block;
-  }
-
+  .auth-logo-badge svg { width: 40px; height: 40px; }
+  .anwar-logo-stack { line-height: 0.95; user-select: none; display: inline-block; }
   .anwar-logo-top, .anwar-logo-bottom {
-    display: block;
-    font-weight: 900;
-    color: #DF1B22;
+    display: block; font-weight: 900; color: #DF1B22;
     font-family: Impact, "Arial Black", sans-serif;
   }
-
-  .anwar-logo-top { font-size: 30px; letter-spacing: -1.2px; }
-  .anwar-logo-bottom { font-size: 19px; letter-spacing: -0.5px; }
-
-  .auth-subtitle {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin-top: 6px;
+  .anwar-logo-top { font-size: 34px; letter-spacing: -1.2px; }
+  .anwar-logo-bottom { font-size: 21px; letter-spacing: -0.5px; }
+  .auth-subtitle { font-size: 13.5px; color: var(--text-secondary); margin-top: 8px; }
+  .auth-sync-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px; padding: 5px 12px; border-radius: 999px;
+    background: #E8F3FF; color: #123E7C; font-size: 12px; font-weight: 700;
   }
+  .auth-sync-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; animation: authPulse 1.8s infinite; }
 
   .auth-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--bg-main);
-    padding: 4px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    margin-bottom: 16px;
+    position: relative;
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: #EEF3FA; padding: 5px; border-radius: 14px;
+    border: 1px solid #DCE7F5; margin-bottom: 20px;
+    animation: authFadeUp .55s .1s both;
   }
-
+  body.dark-mode .auth-tabs { background: var(--bg-main); border-color: var(--border-color); }
   .auth-tab-btn {
-    border: none;
-    background: transparent;
-    padding: 9px;
-    border-radius: 9px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--text-secondary);
-    cursor: pointer;
+    position: relative; z-index: 1;
+    border: none; background: transparent; padding: 11px;
+    border-radius: 10px; font-size: 14.5px; font-weight: 700;
+    color: var(--text-secondary); cursor: pointer;
+    transition: color .25s ease;
   }
-
-  .auth-tab-btn.active {
-    background: var(--navy-title);
-    color: #FFFFFF;
+  .auth-tab-btn.active { color: #FFFFFF; }
+  .auth-tab-slider {
+    position: absolute; top: 5px; left: 5px; z-index: 0;
+    width: calc(50% - 5px); height: calc(100% - 10px);
+    background: linear-gradient(135deg, #123E7C, #1D6FB8);
+    border-radius: 10px; box-shadow: 0 4px 12px rgba(18,62,124,.3);
+    transition: transform .3s cubic-bezier(.22,.9,.32,1);
   }
-
-  body.dark-mode .auth-tab-btn.active {
-    background: #2563EB;
-  }
+  .auth-tabs.register-mode .auth-tab-slider { transform: translateX(100%); }
 
   .auth-alert {
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    display: none;
-    line-height: 1.45;
+    padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 600;
+    margin-bottom: 14px; display: none; line-height: 1.45;
   }
-
-  .auth-alert.show { display: block; }
+  .auth-alert.show { display: block; animation: authFadeUp .3s both; }
   .auth-alert.error { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
   .auth-alert.success { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
 
-  .auth-link-btn {
-    background: none;
-    border: none;
-    color: var(--accent-blue);
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: underline;
+  .auth-card .field-group { margin-bottom: 16px; animation: authFadeUp .55s .15s both; }
+  .auth-card .field-group label {
+    font-size: 13.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 7px; display: block;
   }
+  .auth-input-wrap { position: relative; }
+  .auth-input-wrap .auth-input-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 20px; height: 20px; color: #7C8DA6; pointer-events: none;
+    transition: color .2s ease;
+  }
+  .auth-card .field-group input {
+    width: 100%; height: 56px;
+    padding: 0 46px 0 44px;
+    font-size: 16px; font-weight: 600; color: var(--text-primary);
+    background: #F7FAFF;
+    border: 1.5px solid #D5E1F0; border-radius: 14px;
+    outline: none; box-sizing: border-box;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  body.dark-mode .auth-card .field-group input { background: var(--bg-main); border-color: var(--border-color); }
+  .auth-card .field-group input::placeholder { color: #9FB0C6; font-weight: 500; }
+  .auth-card .field-group input:focus {
+    border-color: #1D6FB8; background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(29,111,184,.16);
+  }
+  .auth-input-wrap:focus-within .auth-input-icon { color: #1D6FB8; }
+  .auth-eye-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 38px; height: 38px; border: none; border-radius: 10px;
+    background: transparent; color: #7C8DA6; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .auth-eye-btn:active { background: #E8F3FF; }
+  .auth-eye-btn svg { width: 21px; height: 21px; }
 
+  .auth-submit-btn {
+    width: 100%; height: 56px; margin-top: 4px;
+    border: none; border-radius: 14px; cursor: pointer;
+    background: linear-gradient(135deg, #123E7C, #1D6FB8);
+    color: #FFFFFF; font-size: 16.5px; font-weight: 800;
+    box-shadow: 0 10px 22px rgba(18,62,124,.32);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
+    animation: authFadeUp .55s .2s both;
+  }
+  .auth-submit-btn:active { transform: scale(.975); }
+  .auth-submit-btn:disabled { opacity: .75; cursor: default; }
+  .auth-spinner {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,.35); border-top-color: #FFFFFF;
+    animation: authSpin .7s linear infinite; display: none;
+  }
+  .auth-submit-btn.loading .auth-spinner { display: block; }
+
+  .auth-link-btn {
+    background: none; border: none; color: #1D6FB8;
+    font-size: 13.5px; font-weight: 700; cursor: pointer; text-decoration: underline;
+  }
   .demo-mode-divider {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border-color);
-    text-align: center;
+    margin-top: 18px; padding-top: 16px;
+    border-top: 1px dashed #D5E1F0; text-align: center;
+  }
+  .auth-direct-btn {
+    width: 100%; height: 50px; border-radius: 14px; cursor: pointer;
+    background: #FFFFFF; border: 1.5px solid #D5E1F0;
+    color: var(--text-secondary); font-size: 14px; font-weight: 700;
+    transition: background .2s ease, transform .12s ease;
+  }
+  .auth-direct-btn:active { transform: scale(.98); background: #F0F6FF; }
+  body.dark-mode .auth-direct-btn { background: var(--bg-main); border-color: var(--border-color); }
+
+  /* Splash while the saved session is being restored */
+  .splash-screen {
+    position: fixed; inset: 0; z-index: 96;
+    background: linear-gradient(160deg, #0B2A5B 0%, #123E7C 45%, #1D6FB8 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transition: opacity .35s ease;
+  }
+  .splash-screen.hidden { opacity: 0; pointer-events: none; }
+  .splash-logo {
+    width: 92px; height: 92px; border-radius: 26px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    animation: authPulse 2.2s ease-in-out infinite;
+  }
+  .splash-logo svg { width: 50px; height: 50px; }
+  .splash-title { color: #FFFFFF; font-size: 21px; font-weight: 800; letter-spacing: .4px; }
+  .splash-sub { color: rgba(255,255,255,.75); font-size: 13.5px; }
+  .splash-spinner {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.3); border-top-color: #FFFFFF;
+    animation: authSpin .7s linear infinite;
   }
 
   /* ================= TOP HEADER ================= */
@@ -1653,21 +1741,32 @@
   </div>
 
 
+  <!-- ================= SPLASH (SESSION RESTORE) ================= -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="3.2"/><path d="M4.5 19.5c.8-3 2.8-4.5 5.5-4.5 1.2 0 2.3.3 3.2.9"/><rect x="13.5" y="12.5" width="7" height="9" rx="1.2"/><path d="M16 15.5h2M16 18h2"/></svg></div>
+    <div class="splash-title">DEALER MANAGEMENT</div>
+    <div class="splash-spinner"></div>
+    <div class="splash-sub" id="splashSubText">অপেক্ষা করুন…</div>
+  </div>
+
   <!-- ================= AUTH SCREEN (LOGIN PANEL) ================= -->
-  <div class="auth-screen" id="authScreen">
+  <div class="auth-screen hidden" id="authScreen">
     <div class="auth-card">
       <div class="auth-brand-top">
+        <div class="auth-logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7.5" r="3.2"/><path d="M4.5 19.5c.8-3 2.8-4.5 5.5-4.5 1.2 0 2.3.3 3.2.9"/><rect x="13.5" y="12.5" width="7" height="9" rx="1.2"/><path d="M16 15.5h2M16 18h2"/></svg></div>
         <div class="anwar-logo-stack">
           <span class="anwar-logo-top">DEALER</span>
           <span class="anwar-logo-bottom">MANAGEMENT</span>
         </div>
         <div class="auth-subtitle">লগইন করে আপনার ডাটা ক্লাউডে সিঙ্ক করুন</div>
+        <div class="auth-sync-pill"><span class="dot"></span>নোয়াখালী-১ • ক্লাউড সিঙ্ক চালু</div>
       </div>
 
       <div class="auth-alert" id="authAlertBox"></div>
       <div id="firebaseConfigStatusHint" style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px;"></div>
 
       <div class="auth-tabs" id="authModeTabs">
+        <div class="auth-tab-slider"></div>
         <button type="button" class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">লগইন</button>
         <button type="button" class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">নতুন অ্যাকাউন্ট</button>
       </div>
@@ -1675,14 +1774,14 @@
       <form id="loginForm" onsubmit="handleFirebaseLogin(event)">
         <div class="field-group">
           <label>ইমেইল</label>
-          <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email">
+          <div class="auth-input-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email"></div>
         </div>
         <div class="field-group">
           <label>পাসওয়ার্ড</label>
-          <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
+          <div class="auth-input-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg><input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password"><button type="button" class="auth-eye-btn" aria-label="পাসওয়ার্ড দেখুন" onclick="togglePasswordVisibility('loginPassword', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
         </div>
-        <button type="submit" class="btn btn-primary" id="btnLoginSubmit" style="width:100%;padding:11px;">লগইন করুন</button>
-        <div style="text-align:center;margin-top:10px;">
+        <button type="submit" class="auth-submit-btn" id="btnLoginSubmit"><span class="auth-spinner"></span><span class="auth-btn-text">লগইন করুন</span></button>
+        <div style="text-align:center;margin-top:14px;">
           <button type="button" class="auth-link-btn" onclick="switchAuthTab('forgot')">পাসওয়ার্ড ভুলে গেছেন?</button>
         </div>
       </form>
@@ -1690,36 +1789,36 @@
       <form id="registerForm" style="display:none;" onsubmit="handleFirebaseRegister(event)">
         <div class="field-group">
           <label>আপনার নাম</label>
-          <input type="text" id="regName" required placeholder="Mainoddin Hasan" autocomplete="name">
+          <div class="auth-input-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.4 3.6-5 7-5s6 1.6 7 5"/></svg><input type="text" id="regName" required placeholder="Mainoddin Hasan" autocomplete="name"></div>
         </div>
         <div class="field-group">
           <label>পদবি</label>
-          <input type="text" id="regRole" placeholder="Junior Executive">
+          <div class="auth-input-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10.5" r="2"/><path d="M5.8 17c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5M15.5 9.5h3M15.5 13h3"/></svg><input type="text" id="regRole" placeholder="Junior Executive"></div>
         </div>
         <div class="field-group">
           <label>ইমেইল</label>
-          <input type="email" id="regEmail" required placeholder="you@example.com" autocomplete="email">
+          <div class="auth-input-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><input type="email" id="regEmail" required placeholder="you@example.com" autocomplete="email"></div>
         </div>
         <div class="field-group">
           <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
-          <input type="password" id="regPassword" required placeholder="••••••••" autocomplete="new-password">
+          <div class="auth-input-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg><input type="password" id="regPassword" required placeholder="••••••••" autocomplete="new-password"><button type="button" class="auth-eye-btn" aria-label="পাসওয়ার্ড দেখুন" onclick="togglePasswordVisibility('regPassword', this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
         </div>
-        <button type="submit" class="btn btn-primary" id="btnRegisterSubmit" style="width:100%;padding:11px;">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+        <button type="submit" class="auth-submit-btn" id="btnRegisterSubmit"><span class="auth-spinner"></span><span class="auth-btn-text">নতুন অ্যাকাউন্ট তৈরি করুন</span></button>
       </form>
 
       <form id="forgotForm" style="display:none;" onsubmit="handleFirebaseForgot(event)">
         <div class="field-group">
           <label>ইমেইল</label>
-          <input type="email" id="forgotEmail" required placeholder="you@example.com" autocomplete="email">
+          <div class="auth-input-wrap"><svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><input type="email" id="forgotEmail" required placeholder="you@example.com" autocomplete="email"></div>
         </div>
-        <button type="submit" class="btn btn-primary" id="btnForgotSubmit" style="width:100%;padding:11px;">পাসওয়ার্ড রিসেট লিংক পাঠান</button>
-        <div style="text-align:center;margin-top:10px;">
+        <button type="submit" class="auth-submit-btn" id="btnForgotSubmit"><span class="auth-spinner"></span><span class="auth-btn-text">পাসওয়ার্ড রিসেট লিংক পাঠান</span></button>
+        <div style="text-align:center;margin-top:14px;">
           <button type="button" class="auth-link-btn" onclick="switchAuthTab('login')">লগইনে ফিরে যান</button>
         </div>
       </form>
 
       <div class="demo-mode-divider">
-        <button type="button" class="btn btn-outline" onclick="enterDirectMode()" style="width:100%;padding:10px;">লগইন ছাড়া চালান (শুধু এই ডিভাইসে)</button>
+        <button type="button" class="auth-direct-btn" onclick="enterDirectMode()">লগইন ছাড়া চালান (শুধু এই ডিভাইসে)</button>
       </div>
     </div>
   </div>
@@ -1786,26 +1885,91 @@
     }
     if (auth) {
       onAuthStateChanged(auth, (user) => {
+        hideSplash();
         if (user) {
           currentUser = user;
           isDemoMode = false;
+          try {
+            localStorage.setItem("dm_has_session", "1");
+            if (user.email) localStorage.setItem("dm_last_email", user.email);
+          } catch (e) {}
           const dn = (user.displayName || "").split("|");
           updateHeaderUserUI((dn[0] || "User").trim(), (dn[1] || "CRO").trim(), user.email || "", false);
           document.getElementById("authScreen").classList.add("hidden");
           subscribeToUserCloudData(user);
         } else {
           currentUser = null;
+          try { localStorage.removeItem("dm_has_session"); } catch (e) {}
+          prefillLastEmail();
           document.getElementById("authScreen").classList.remove("hidden");
         }
       });
     }
   } else {
+    hideSplash();
+    document.getElementById("authScreen").classList.remove("hidden");
     const hint = document.getElementById("firebaseConfigStatusHint");
     if (hint) {
       hint.innerHTML = firebaseLoaded
         ? "⚠️ firebaseConfig বসানো হয়নি। নিচের বাটনে <strong>ডেমো মোডে</strong> চালাতে পারবেন:"
         : "⚠️ এই পেজ থেকে Firebase ক্লাউড সংযোগ পাওয়া যাচ্ছে না। নিচের বাটনে <strong>ডেমো মোডে</strong> সব ফিচার পরীক্ষা করুন:";
     }
+  }
+
+  function hideSplash() {
+    const sp = document.getElementById("splashScreen");
+    if (sp && !sp.classList.contains("hidden")) {
+      sp.classList.add("hidden");
+      setTimeout(() => { sp.style.display = "none"; }, 400);
+    }
+  }
+  function prefillLastEmail() {
+    try {
+      const em = localStorage.getItem("dm_last_email");
+      const el = document.getElementById("loginEmail");
+      if (em && el && !el.value) el.value = em;
+    } catch (e) {}
+  }
+  // Fast start: with a saved session the splash stays until the app opens;
+  // without one, show the login panel almost immediately.
+  (function fastStart() {
+    let hasSession = false;
+    try { hasSession = localStorage.getItem("dm_has_session") === "1"; } catch (e) {}
+    if (hasSession) {
+      const sub = document.getElementById("splashSubText");
+      if (sub) sub.textContent = "আপনার অ্যাকাউন্টে ঢুকছি…";
+      // Safety: never trap the user on the splash if the session check stalls.
+      setTimeout(() => {
+        const sp = document.getElementById("splashScreen");
+        if (sp && !sp.classList.contains("hidden") && !currentUser) {
+          hideSplash();
+          prefillLastEmail();
+          document.getElementById("authScreen").classList.remove("hidden");
+        }
+      }, 7000);
+    } else {
+      prefillLastEmail();
+      setTimeout(() => {
+        hideSplash();
+        document.getElementById("authScreen").classList.remove("hidden");
+      }, 350);
+    }
+  })();
+
+  window.togglePasswordVisibility = function(inputId, btn) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    el.type = el.type === "password" ? "text" : "password";
+    btn.style.color = el.type === "text" ? "#1D6FB8" : "";
+    el.focus();
+  };
+
+  function setAuthBtnLoading(btn, loading, loadingText, normalText) {
+    if (!btn) return;
+    btn.disabled = loading;
+    btn.classList.toggle("loading", loading);
+    const t = btn.querySelector(".auth-btn-text");
+    if (t) t.textContent = loading ? loadingText : normalText;
   }
 
   function getTodayInfo() {
@@ -1960,6 +2124,7 @@
 
     document.getElementById("authModeTabs").style.display = mode === "forgot" ? "none" : "grid";
     document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
+    document.getElementById("authModeTabs").classList.toggle("register-mode", mode === "register");
     document.getElementById("tabRegisterBtn").classList.toggle("active", mode === "register");
   };
 
@@ -1992,8 +2157,7 @@
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
     const btn = document.getElementById("btnLoginSubmit");
-    btn.disabled = true;
-    btn.textContent = "লগইন হচ্ছে...";
+    setAuthBtnLoading(btn, true, "লগইন হচ্ছে…", "লগইন করুন");
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
@@ -2002,8 +2166,7 @@
     } catch (err) {
       showAuthAlert(mapFirebaseAuthError(err.code));
     } finally {
-      btn.disabled = false;
-      btn.textContent = "লগইন করুন";
+      setAuthBtnLoading(btn, false, "লগইন হচ্ছে…", "লগইন করুন");
     }
   };
 
@@ -2019,8 +2182,7 @@
     const email = document.getElementById("regEmail").value.trim();
     const password = document.getElementById("regPassword").value;
     const btn = document.getElementById("btnRegisterSubmit");
-    btn.disabled = true;
-    btn.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে...";
+    setAuthBtnLoading(btn, true, "অ্যাকাউন্ট তৈরি হচ্ছে…", "নতুন অ্যাকাউন্ট তৈরি করুন");
 
     try {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -2039,8 +2201,7 @@
     } catch (err) {
       showAuthAlert(mapFirebaseAuthError(err.code));
     } finally {
-      btn.disabled = false;
-      btn.textContent = "নতুন অ্যাকাউন্ট তৈরি করুন";
+      setAuthBtnLoading(btn, false, "অ্যাকাউন্ট তৈরি হচ্ছে…", "নতুন অ্যাকাউন্ট তৈরি করুন");
     }
   };
 
@@ -2053,8 +2214,7 @@
     }
     const email = document.getElementById("forgotEmail").value.trim();
     const btn = document.getElementById("btnForgotSubmit");
-    btn.disabled = true;
-    btn.textContent = "লিংক পাঠানো হচ্ছে...";
+    setAuthBtnLoading(btn, true, "লিংক পাঠানো হচ্ছে…", "পাসওয়ার্ড রিসেট লিংক পাঠান");
 
     try {
       await sendPasswordResetEmail(auth, email);
@@ -2062,8 +2222,7 @@
     } catch (err) {
       showAuthAlert(mapFirebaseAuthError(err.code));
     } finally {
-      btn.disabled = false;
-      btn.textContent = "পাসওয়ার্ড রিসেট লিংক পাঠান";
+      setAuthBtnLoading(btn, false, "লিংক পাঠানো হচ্ছে…", "পাসওয়ার্ড রিসেট লিংক পাঠান");
     }
   };
 
@@ -2078,6 +2237,8 @@
     }
     currentUser = null;
     isDemoMode = false;
+    try { localStorage.removeItem("dm_has_session"); } catch (e) {}
+    prefillLastEmail();
     document.getElementById("authScreen").classList.remove("hidden");
     switchAuthTab("login");
     showToast("সাইন আউট সম্পন্ন হয়েছে");
@@ -2252,17 +2413,7 @@
   /* Noakhali-1 approved contractors (29 Nov 2026): [ID, name, phone, address] */
   const NOAKHALI1_CONTRACTORS = [];
 
-  function seedNoakhaliContractors() { return; // web build: data comes from cloud
-    if (appState.seedNoakhali1) return false;
-    if (!Array.isArray(appState.contractors)) appState.contractors = [];
-    const have = new Set(appState.contractors.map(c => c.id));
-    NOAKHALI1_CONTRACTORS.forEach(([id, name, phone, location]) => {
-      const cid = "nk_" + id;
-      if (!have.has(cid)) appState.contractors.push({ id: cid, name, phone, location, note: "Noakhali-1 • ID " + id });
-    });
-    appState.seedNoakhali1 = true;
-    return true;
-  }
+  function seedNoakhaliContractors() { return; }
 
 
   /* Noakhali-1 real data from the Anwar Sales Ecosystem portal (29 Nov 2026):
@@ -2270,38 +2421,13 @@
      110 loyalty entries (May-Sep 2026, ACL disbursement lists). */
   const NOAKHALI1_DEALERS = [];
   const NOAKHALI1_RETAILERS = [];
-  const NOAKHALI1_LOYALTY = [{"id": "cly_717_2026-05-20", "contractorId": "nk_717", "date": "2026-05-20", "bags": 50, "ratePerBag": 2.5, "amount": 125, "note": "Loyalty (1-20 May)"}, {"id": "cly_42204_2026-05-20", "contractorId": "nk_42204", "date": "2026-05-20", "bags": 250, "ratePerBag": 3.5, "amount": 875, "note": "Loyalty (1-20 May)"}, {"id": "cly_43807_2026-05-20", "contractorId": "nk_43807", "date": "2026-05-20", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-20 May)"}, {"id": "cly_45075_2026-05-20", "contractorId": "nk_45075", "date": "2026-05-20", "bags": 80, "ratePerBag": 2.5, "amount": 200, "note": "Loyalty (1-20 May)"}, {"id": "cly_45300_2026-05-20", "contractorId": "nk_45300", "date": "2026-05-20", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-20 May)"}, {"id": "cly_45386_2026-05-20", "contractorId": "nk_45386", "date": "2026-05-20", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (1-20 May)"}, {"id": "cly_45700_2026-05-20", "contractorId": "nk_45700", "date": "2026-05-20", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (1-20 May)"}, {"id": "cly_45868_2026-05-20", "contractorId": "nk_45868", "date": "2026-05-20", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (1-20 May)"}, {"id": "cly_45929_2026-05-20", "contractorId": "nk_45929", "date": "2026-05-20", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (1-20 May)"}, {"id": "cly_45993_2026-05-20", "contractorId": "nk_45993", "date": "2026-05-20", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (1-20 May)"}, {"id": "cly_47067_2026-05-20", "contractorId": "nk_47067", "date": "2026-05-20", "bags": 600, "ratePerBag": 5.0, "amount": 3000, "note": "Loyalty (1-20 May)"}, {"id": "cly_48266_2026-05-20", "contractorId": "nk_48266", "date": "2026-05-20", "bags": 700, "ratePerBag": 6.0, "amount": 4200, "note": "Loyalty (1-20 May)"}, {"id": "cly_48267_2026-05-20", "contractorId": "nk_48267", "date": "2026-05-20", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (1-20 May)"}, {"id": "cly_49368_2026-05-20", "contractorId": "nk_49368", "date": "2026-05-20", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (1-20 May)"}, {"id": "cly_49373_2026-05-20", "contractorId": "nk_49373", "date": "2026-05-20", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-20 May)"}, {"id": "cly_49575_2026-05-20", "contractorId": "nk_49575", "date": "2026-05-20", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-20 May)"}, {"id": "cly_49591_2026-05-20", "contractorId": "nk_49591", "date": "2026-05-20", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (1-20 May)"}, {"id": "cly_49781_2026-05-20", "contractorId": "nk_49781", "date": "2026-05-20", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-20 May)"}, {"id": "cly_50628_2026-05-20", "contractorId": "nk_50628", "date": "2026-05-20", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-20 May)"}, {"id": "cly_50753_2026-05-20", "contractorId": "nk_50753", "date": "2026-05-20", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (1-20 May)"}, {"id": "cly_53471_2026-05-20", "contractorId": "nk_53471", "date": "2026-05-20", "bags": 60, "ratePerBag": 2.5, "amount": 150, "note": "Loyalty (1-20 May)"}, {"id": "cly_54210_2026-05-20", "contractorId": "nk_54210", "date": "2026-05-20", "bags": 300, "ratePerBag": 2.33, "amount": 700, "note": "Loyalty (1-20 May)"}, {"id": "cly_54617_2026-05-20", "contractorId": "nk_54617", "date": "2026-05-20", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (1-20 May)"}, {"id": "cly_54978_2026-05-20", "contractorId": "nk_54978", "date": "2026-05-20", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (1-20 May)"}, {"id": "cly_55039_2026-05-20", "contractorId": "nk_55039", "date": "2026-05-20", "bags": 400, "ratePerBag": 4.0, "amount": 1600, "note": "Loyalty (1-20 May)"}, {"id": "cly_56731_2026-05-20", "contractorId": "nk_56731", "date": "2026-05-20", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (1-20 May)"}, {"id": "cly_57095_2026-05-20", "contractorId": "nk_57095", "date": "2026-05-20", "bags": 600, "ratePerBag": 5.0, "amount": 3000, "note": "Loyalty (1-20 May)"}, {"id": "cly_57559_2026-05-20", "contractorId": "nk_57559", "date": "2026-05-20", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (1-20 May)"}, {"id": "cly_57573_2026-05-20", "contractorId": "nk_57573", "date": "2026-05-20", "bags": 170, "ratePerBag": 3.0, "amount": 510, "note": "Loyalty (1-20 May)"}, {"id": "cly_717_2026-06-15", "contractorId": "nk_717", "date": "2026-06-15", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_45075_2026-06-15", "contractorId": "nk_45075", "date": "2026-06-15", "bags": 180, "ratePerBag": 3.0, "amount": 540, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_46185_2026-06-15", "contractorId": "nk_46185", "date": "2026-06-15", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_46237_2026-06-15", "contractorId": "nk_46237", "date": "2026-06-15", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_48266_2026-06-15", "contractorId": "nk_48266", "date": "2026-06-15", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_54210_2026-06-15", "contractorId": "nk_54210", "date": "2026-06-15", "bags": 60, "ratePerBag": 2.5, "amount": 150, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_56731_2026-06-15", "contractorId": "nk_56731", "date": "2026-06-15", "bags": 400, "ratePerBag": 4.0, "amount": 1600, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_60121_2026-06-15", "contractorId": "nk_60121", "date": "2026-06-15", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_60472_2026-06-15", "contractorId": "nk_60472", "date": "2026-06-15", "bags": 600, "ratePerBag": 5.0, "amount": 3000, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_62144_2026-06-15", "contractorId": "nk_62144", "date": "2026-06-15", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_62575_2026-06-15", "contractorId": "nk_62575", "date": "2026-06-15", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_46218_2026-06-15", "contractorId": "nk_46218", "date": "2026-06-15", "bags": 700, "ratePerBag": 6.0, "amount": 4200, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_50558_2026-06-15", "contractorId": "nk_50558", "date": "2026-06-15", "bags": 400, "ratePerBag": 4.0, "amount": 1600, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_54170_2026-06-15", "contractorId": "nk_54170", "date": "2026-06-15", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (21 May-15 June)"}, {"id": "cly_42152_2026-06-30", "contractorId": "nk_42152", "date": "2026-06-30", "bags": 150, "ratePerBag": 3.0, "amount": 450, "note": "Loyalty (16-30 June)"}, {"id": "cly_42204_2026-06-30", "contractorId": "nk_42204", "date": "2026-06-30", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (16-30 June)"}, {"id": "cly_45929_2026-06-30", "contractorId": "nk_45929", "date": "2026-06-30", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (16-30 June)"}, {"id": "cly_49262_2026-06-30", "contractorId": "nk_49262", "date": "2026-06-30", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (16-30 June)"}, {"id": "cly_50558_2026-06-30", "contractorId": "nk_50558", "date": "2026-06-30", "bags": 300, "ratePerBag": 2.33, "amount": 700, "note": "Loyalty (16-30 June)"}, {"id": "cly_50628_2026-06-30", "contractorId": "nk_50628", "date": "2026-06-30", "bags": 400, "ratePerBag": 4.0, "amount": 1600, "note": "Loyalty (16-30 June)"}, {"id": "cly_50686_2026-06-30", "contractorId": "nk_50686", "date": "2026-06-30", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (16-30 June)"}, {"id": "cly_62541_2026-06-30", "contractorId": "nk_62541", "date": "2026-06-30", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (16-30 June)"}, {"id": "cly_62947_2026-06-30", "contractorId": "nk_62947", "date": "2026-06-30", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (16-30 June)"}, {"id": "cly_62948_2026-06-30", "contractorId": "nk_62948", "date": "2026-06-30", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (16-30 June)"}, {"id": "cly_62957_2026-06-30", "contractorId": "nk_62957", "date": "2026-06-30", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (16-30 June)"}, {"id": "cly_64473_2026-06-30", "contractorId": "nk_64473", "date": "2026-06-30", "bags": 500, "ratePerBag": 5.0, "amount": 2500, "note": "Loyalty (16-30 June)"}, {"id": "cly_45868_2026-07-16", "contractorId": "nk_45868", "date": "2026-07-16", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-16 July)"}, {"id": "cly_48266_2026-07-16", "contractorId": "nk_48266", "date": "2026-07-16", "bags": 600, "ratePerBag": 5.0, "amount": 3000, "note": "Loyalty (1-16 July)"}, {"id": "cly_50558_2026-07-16", "contractorId": "nk_50558", "date": "2026-07-16", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-16 July)"}, {"id": "cly_50628_2026-07-16", "contractorId": "nk_50628", "date": "2026-07-16", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-16 July)"}, {"id": "cly_54170_2026-07-16", "contractorId": "nk_54170", "date": "2026-07-16", "bags": 600, "ratePerBag": 5.0, "amount": 3000, "note": "Loyalty (1-16 July)"}, {"id": "cly_60472_2026-07-16", "contractorId": "nk_60472", "date": "2026-07-16", "bags": 600, "ratePerBag": 5.0, "amount": 3000, "note": "Loyalty (1-16 July)"}, {"id": "cly_62739_2026-07-16", "contractorId": "nk_62739", "date": "2026-07-16", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-16 July)"}, {"id": "cly_62753_2026-07-16", "contractorId": "nk_62753", "date": "2026-07-16", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-16 July)"}, {"id": "cly_62934_2026-07-16", "contractorId": "nk_62934", "date": "2026-07-16", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-16 July)"}, {"id": "cly_65244_2026-07-16", "contractorId": "nk_65244", "date": "2026-07-16", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (1-16 July)"}, {"id": "cly_68107_2026-07-16", "contractorId": "nk_68107", "date": "2026-07-16", "bags": 386, "ratePerBag": 4.0, "amount": 1544, "note": "Loyalty (1-16 July)"}, {"id": "cly_42204_2026-07-31", "contractorId": "nk_42204", "date": "2026-07-31", "bags": 400, "ratePerBag": 4.0, "amount": 1600, "note": "Loyalty (17-31 July)"}, {"id": "cly_46218_2026-07-31", "contractorId": "nk_46218", "date": "2026-07-31", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (17-31 July)"}, {"id": "cly_46237_2026-07-31", "contractorId": "nk_46237", "date": "2026-07-31", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (17-31 July)"}, {"id": "cly_47098_2026-07-31", "contractorId": "nk_47098", "date": "2026-07-31", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (17-31 July)"}, {"id": "cly_48462_2026-07-31", "contractorId": "nk_48462", "date": "2026-07-31", "bags": 400, "ratePerBag": 4.0, "amount": 1600, "note": "Loyalty (17-31 July)"}, {"id": "cly_49591_2026-07-31", "contractorId": "nk_49591", "date": "2026-07-31", "bags": 205, "ratePerBag": 3.5, "amount": 717.5, "note": "Loyalty (17-31 July)"}, {"id": "cly_54210_2026-07-31", "contractorId": "nk_54210", "date": "2026-07-31", "bags": 230, "ratePerBag": 3.5, "amount": 805, "note": "Loyalty (17-31 July)"}, {"id": "cly_56731_2026-07-31", "contractorId": "nk_56731", "date": "2026-07-31", "bags": 370, "ratePerBag": 4.0, "amount": 1480, "note": "Loyalty (17-31 July)"}, {"id": "cly_57095_2026-07-31", "contractorId": "nk_57095", "date": "2026-07-31", "bags": 250, "ratePerBag": 3.5, "amount": 875, "note": "Loyalty (17-31 July)"}, {"id": "cly_57573_2026-07-31", "contractorId": "nk_57573", "date": "2026-07-31", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (17-31 July)"}, {"id": "cly_64473_2026-07-31", "contractorId": "nk_64473", "date": "2026-07-31", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (17-31 July)"}, {"id": "cly_68107_2026-07-31", "contractorId": "nk_68107", "date": "2026-07-31", "bags": 350, "ratePerBag": 4.0, "amount": 1400, "note": "Loyalty (17-31 July)"}, {"id": "cly_57559_2026-08-15", "contractorId": "nk_57559", "date": "2026-08-15", "bags": 300, "ratePerBag": 4.0, "amount": 1200, "note": "Loyalty (1-15 August)"}, {"id": "cly_62603_2026-08-15", "contractorId": "nk_62603", "date": "2026-08-15", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-15 August)"}, {"id": "cly_63666_2026-08-15", "contractorId": "nk_63666", "date": "2026-08-15", "bags": 200, "ratePerBag": 3.5, "amount": 700, "note": "Loyalty (1-15 August)"}, {"id": "cly_42152_2026-09-15", "contractorId": "nk_42152", "date": "2026-09-15", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_42746_2026-09-15", "contractorId": "nk_42746", "date": "2026-09-15", "bags": 230, "ratePerBag": 3.0, "amount": 690, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_45868_2026-09-15", "contractorId": "nk_45868", "date": "2026-09-15", "bags": 250, "ratePerBag": 3.5, "amount": 875, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_45929_2026-09-15", "contractorId": "nk_45929", "date": "2026-09-15", "bags": 250, "ratePerBag": 3.5, "amount": 875, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_46237_2026-09-15", "contractorId": "nk_46237", "date": "2026-09-15", "bags": 100, "ratePerBag": 3.0, "amount": 300, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_47067_2026-09-15", "contractorId": "nk_47067", "date": "2026-09-15", "bags": 300, "ratePerBag": 3.5, "amount": 1050, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_47397_2026-09-15", "contractorId": "nk_47397", "date": "2026-09-15", "bags": 500, "ratePerBag": 4.0, "amount": 2000, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_49368_2026-09-15", "contractorId": "nk_49368", "date": "2026-09-15", "bags": 300, "ratePerBag": 3.5, "amount": 1050, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_49373_2026-09-15", "contractorId": "nk_49373", "date": "2026-09-15", "bags": 500, "ratePerBag": 4.0, "amount": 2000, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_49791_2026-09-15", "contractorId": "nk_49791", "date": "2026-09-15", "bags": 200, "ratePerBag": 3.0, "amount": 600, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_50628_2026-09-15", "contractorId": "nk_50628", "date": "2026-09-15", "bags": 200, "ratePerBag": 3.0, "amount": 600, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_53471_2026-09-15", "contractorId": "nk_53471", "date": "2026-09-15", "bags": 150, "ratePerBag": 3.0, "amount": 450, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_54170_2026-09-15", "contractorId": "nk_54170", "date": "2026-09-15", "bags": 200, "ratePerBag": 3.0, "amount": 600, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_54210_2026-09-15", "contractorId": "nk_54210", "date": "2026-09-15", "bags": 550, "ratePerBag": 4.0, "amount": 2200, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_56731_2026-09-15", "contractorId": "nk_56731", "date": "2026-09-15", "bags": 300, "ratePerBag": 3.5, "amount": 1050, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_57095_2026-09-15", "contractorId": "nk_57095", "date": "2026-09-15", "bags": 200, "ratePerBag": 3.0, "amount": 600, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_57573_2026-09-15", "contractorId": "nk_57573", "date": "2026-09-15", "bags": 120, "ratePerBag": 3.0, "amount": 360, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_62541_2026-09-15", "contractorId": "nk_62541", "date": "2026-09-15", "bags": 400, "ratePerBag": 3.5, "amount": 1400, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_62575_2026-09-15", "contractorId": "nk_62575", "date": "2026-09-15", "bags": 200, "ratePerBag": 3.0, "amount": 600, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_62593_2026-09-15", "contractorId": "nk_62593", "date": "2026-09-15", "bags": 200, "ratePerBag": 3.0, "amount": 600, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_62606_2026-09-15", "contractorId": "nk_62606", "date": "2026-09-15", "bags": 210, "ratePerBag": 3.0, "amount": 630, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_62621_2026-09-15", "contractorId": "nk_62621", "date": "2026-09-15", "bags": 200, "ratePerBag": 3.0, "amount": 600, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_62985_2026-09-15", "contractorId": "nk_62985", "date": "2026-09-15", "bags": 250, "ratePerBag": 3.5, "amount": 875, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_63666_2026-09-15", "contractorId": "nk_63666", "date": "2026-09-15", "bags": 300, "ratePerBag": 3.5, "amount": 1050, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_68107_2026-09-15", "contractorId": "nk_68107", "date": "2026-09-15", "bags": 350, "ratePerBag": 3.5, "amount": 1225, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_70038_2026-09-15", "contractorId": "nk_70038", "date": "2026-09-15", "bags": 600, "ratePerBag": 4.0, "amount": 2400, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_71602_2026-09-15", "contractorId": "nk_71602", "date": "2026-09-15", "bags": 500, "ratePerBag": 4.0, "amount": 2000, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_74065_2026-09-15", "contractorId": "nk_74065", "date": "2026-09-15", "bags": 150, "ratePerBag": 3.0, "amount": 450, "note": "Loyalty (16 August-15 September)"}, {"id": "cly_74555_2026-09-15", "contractorId": "nk_74555", "date": "2026-09-15", "bags": 150, "ratePerBag": 3.0, "amount": 450, "note": "Loyalty (16 August-15 September)"}];
+  const NOAKHALI1_LOYALTY = [];
 
-  function seedNoakhaliDealers() { return; // web build: data comes from cloud
-    if (appState.seedNoakhaliDealers) return false;
-    if (!Array.isArray(appState.dealers)) appState.dealers = [];
-    const have = new Set(appState.dealers.map(d => d.id));
-    NOAKHALI1_DEALERS.forEach(d => { if (!have.has(d.id)) appState.dealers.push({ ...d }); });
-    appState.seedNoakhaliDealers = true;
-    return true;
-  }
+  function seedNoakhaliDealers() { return; }
 
-  function seedNoakhaliRetailers() { return; // web build: data comes from cloud
-    if (appState.seedNoakhaliRetailers) return false;
-    if (!Array.isArray(appState.retailers)) appState.retailers = [];
-    const have = new Set(appState.retailers.map(r => r.id));
-    NOAKHALI1_RETAILERS.forEach(r => { if (!have.has(r.id)) appState.retailers.push({ ...r }); });
-    appState.seedNoakhaliRetailers = true;
-    return true;
-  }
+  function seedNoakhaliRetailers() { return; }
 
-  function seedNoakhaliLoyalty() { return; // web build: data comes from cloud
-    if (appState.seedNoakhaliLoyalty) return false;
-    if (!Array.isArray(appState.contractorLoyalty)) appState.contractorLoyalty = [];
-    if (!Array.isArray(appState.contractors)) appState.contractors = [];
-    const conIds = new Set(appState.contractors.map(c => c.id));
-    const have = new Set(appState.contractorLoyalty.map(l => l.id));
-    NOAKHALI1_LOYALTY.forEach(l => {
-      if (conIds.has(l.contractorId) && !have.has(l.id)) appState.contractorLoyalty.push({ ...l });
-    });
-    appState.seedNoakhaliLoyalty = true;
-    return true;
-  }
+  function seedNoakhaliLoyalty() { return; }
 
   /* Noakhali-1 Contractor Loyalty, 16 September-15 October 2026 (1st Phase
      Disbursement List, ACL official list, only Territory 'Noakhali - 1').
@@ -2309,20 +2435,9 @@
      Md. Shohidullah (62199), Md. Azad (75304), Md. Jahangir (76110).
      Date = period end (2026-10-15), same convention as earlier periods.
      Separate seed + flag so existing saved state picks these up once. */
-  const NOAKHALI1_LOYALTY_OCT2026 = [{"id": "cly_42204_2026-10-15", "contractorId": "nk_42204", "date": "2026-10-15", "bags": 300, "ratePerBag": 3.5, "amount": 1050, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_46237_2026-10-15", "contractorId": "nk_46237", "date": "2026-10-15", "bags": 150, "ratePerBag": 3, "amount": 450, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_49791_2026-10-15", "contractorId": "nk_49791", "date": "2026-10-15", "bags": 100, "ratePerBag": 3, "amount": 300, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_50628_2026-10-15", "contractorId": "nk_50628", "date": "2026-10-15", "bags": 150, "ratePerBag": 3, "amount": 450, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_62199_2026-10-15", "contractorId": "nk_62199", "date": "2026-10-15", "bags": 300, "ratePerBag": 3.5, "amount": 1050, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_62603_2026-10-15", "contractorId": "nk_62603", "date": "2026-10-15", "bags": 100, "ratePerBag": 3, "amount": 300, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_62606_2026-10-15", "contractorId": "nk_62606", "date": "2026-10-15", "bags": 100, "ratePerBag": 3, "amount": 300, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_74065_2026-10-15", "contractorId": "nk_74065", "date": "2026-10-15", "bags": 100, "ratePerBag": 3, "amount": 300, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_75304_2026-10-15", "contractorId": "nk_75304", "date": "2026-10-15", "bags": 120, "ratePerBag": 3, "amount": 360, "note": "Loyalty (16 Sep-15 Oct)"}, {"id": "cly_76110_2026-10-15", "contractorId": "nk_76110", "date": "2026-10-15", "bags": 300, "ratePerBag": 3.5, "amount": 1050, "note": "Loyalty (16 Sep-15 Oct)"}];
+  const NOAKHALI1_LOYALTY_OCT2026 = [];
 
-  function seedNoakhaliLoyaltyOct2026() { return; // web build: data comes from cloud
-    if (appState.seedNoakhaliLoyaltyOct2026) return false;
-    if (!Array.isArray(appState.contractorLoyalty)) appState.contractorLoyalty = [];
-    if (!Array.isArray(appState.contractors)) appState.contractors = [];
-    const conIds = new Set(appState.contractors.map(c => c.id));
-    const have = new Set(appState.contractorLoyalty.map(l => l.id));
-    NOAKHALI1_LOYALTY_OCT2026.forEach(l => {
-      if (conIds.has(l.contractorId) && !have.has(l.id)) appState.contractorLoyalty.push({ ...l });
-    });
-    appState.seedNoakhaliLoyaltyOct2026 = true;
-    return true;
-  }
+  function seedNoakhaliLoyaltyOct2026() { return; }
 
 
   /* Noakhali-1 Retail Orders copied from the QuickOps portal (29 Nov 2026),
@@ -2342,23 +2457,9 @@
      traders, 8 bags, DN ACL/26/065511) also added -- both retailers sit
      under dealer Star Marketing (dlr_3028), as the user pointed out.
      Now 193 orders, 82,497 bags. */
-  const NOAKHALI1_RETAIL_ORDERS = [{"id": "tx_ro_41165", "dealerId": "dlr_5296", "date": "2026-11-26", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #41165 • DN ACL/26/065374 • Ms Fatema traders", "orderId": 41165, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/065374"}, {"id": "tx_ro_40532", "dealerId": "dlr_5296", "date": "2026-11-25", "bags": 400, "rate": 550.0, "paid": 220000, "note": "Retail Order #40532 • DN ACL/26/064932 • Ms Fatema traders", "orderId": 40532, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/064932"}, {"id": "tx_ro_40531", "dealerId": "dlr_5296", "date": "2026-11-24", "bags": 75, "rate": 550.0, "paid": 41250, "note": "Retail Order #40531 • DN ACL/26/064705 • MS Shafayet Trading Corporation", "orderId": 40531, "retailerId": "rtl_10856", "retailerShop": "MS Shafayet Trading Corporation", "orderType": "CASH", "dn": "ACL/26/064705"}, {"id": "tx_ro_40397", "dealerId": "dlr_2887", "date": "2026-11-24", "bags": 34, "rate": 550.0, "paid": 18700, "note": "Retail Order #40397 • DN ACL/26/064693 • M/S Insaf Traders", "orderId": 40397, "retailerId": "rtl_34686", "retailerShop": "M/S Insaf Traders", "orderType": "CASH", "dn": "ACL/26/064693"}, {"id": "tx_ro_40370", "dealerId": "dlr_3461", "date": "2026-11-26", "bags": 170, "rate": 550.0, "paid": 93500, "note": "Retail Order #40370 • DN ACL/26/065224 • Muldhara Trading - 2", "orderId": 40370, "retailerId": "rtl_34640", "retailerShop": "Muldhara Trading - 2", "orderType": "CASH", "dn": "ACL/26/065224"}, {"id": "tx_ro_40369", "dealerId": "dlr_3461", "date": "2026-11-26", "bags": 30, "rate": 550.0, "paid": 16500, "note": "Retail Order #40369 • DN ACL/26/065224 • Ms abir enterprise", "orderId": 40369, "retailerId": "rtl_34049", "retailerShop": "Ms abir enterprise", "orderType": "CASH", "dn": "ACL/26/065224"}, {"id": "tx_ro_40368", "dealerId": "dlr_3461", "date": "2026-11-26", "bags": 200, "rate": 550.0, "paid": 110000, "note": "Retail Order #40368 • DN ACL/26/065224 • Ms mohua traders", "orderId": 40368, "retailerId": "rtl_10712", "retailerShop": "Ms mohua traders", "orderType": "CASH", "dn": "ACL/26/065224"}, {"id": "tx_ro_40165", "dealerId": "dlr_3028", "date": "2026-11-24", "bags": 46, "rate": 550.0, "paid": 25300, "note": "Retail Order #40165 • DN ACL/26/064692 • Ms Hashim traders", "orderId": 40165, "retailerId": "rtl_10842", "retailerShop": "Ms Hashim traders", "orderType": "CASH", "dn": "ACL/26/064692"}, {"id": "tx_ro_39773", "dealerId": "dlr_3028", "date": "2026-11-23", "bags": 400, "rate": 555.0, "paid": 222000, "note": "Retail Order #39773 • DN ACL/26/064429,ACL/26/064423 • Star Marketing Corporation", "orderId": 39773, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/064429,ACL/26/064423"}, {"id": "tx_ro_39388", "dealerId": "dlr_8341", "date": "2026-11-20", "bags": 400, "rate": 540.0, "paid": 216000, "note": "Retail Order #39388 • DN ACL/26/063919 • Subus traders", "orderId": 39388, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/063919"}, {"id": "tx_ro_39353", "dealerId": "dlr_3028", "date": "2026-11-18", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #39353 • DN ACL/26/063550 ACL/26/063551 ACL/26/063552 • Star Marketing Corporation", "orderId": 39353, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/063550 ACL/26/063551 ACL/26/063552"}, {"id": "tx_ro_39335", "dealerId": "dlr_3028", "date": "2026-11-17", "bags": 100, "rate": 540.0, "paid": 54000, "note": "Retail Order #39335 • DN ACL/26/063180 • Star Marketing Corporation", "orderId": 39335, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/063180"}, {"id": "tx_ro_39044", "dealerId": "dlr_2780", "date": "2026-11-17", "bags": 400, "rate": 540.0, "paid": 216000, "note": "Retail Order #39044 • DN ACL/26/063256 • M/S Kashem traders", "orderId": 39044, "retailerId": "rtl_34720", "retailerShop": "M/S Kashem traders", "orderType": "CASH", "dn": "ACL/26/063256"}, {"id": "tx_ro_38065", "dealerId": "dlr_2887", "date": "2026-11-13", "bags": 146, "rate": 540.0, "paid": 78840, "note": "Retail Order #38065 • DN ACL/26/062390 • M/S NABIHA TRADERS", "orderId": 38065, "retailerId": "rtl_34472", "retailerShop": "M/S NABIHA TRADERS", "orderType": "CASH", "dn": "ACL/26/062390"}, {"id": "tx_ro_38061", "dealerId": "dlr_3028", "date": "2026-11-13", "bags": 256, "rate": 540.0, "paid": 138240, "note": "Retail Order #38061 • DN ACL/26/062390 • Star Marketing Corporation", "orderId": 38061, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/062390"}, {"id": "tx_ro_41410", "dealerId": "dlr_3028", "date": "2026-11-27", "bags": 350, "rate": 555.0, "paid": 194250, "note": "Retail Order #41410 • DN ACL/26/065512 • Star Marketing Corporation", "orderId": 41410, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/065512"}, {"id": "tx_ro_41409", "dealerId": "dlr_3028", "date": "2026-11-27", "bags": 50, "rate": 560.0, "paid": 28000, "note": "Retail Order #41409 • DN ACL/26/065512 • Ms Rabeya traders", "orderId": 41409, "retailerId": "rtl_31194", "retailerShop": "Ms Rabeya traders", "orderType": "CASH", "dn": "ACL/26/065512"}, {"id": "tx_ro_41408", "dealerId": "dlr_3028", "date": "2026-11-27", "bags": 8, "rate": 560.0, "paid": 4480, "note": "Retail Order #41408 • DN ACL/26/065511 • Dream house traders", "orderId": 41408, "retailerId": "rtl_10840", "retailerShop": "Dream house traders", "orderType": "CASH", "dn": "ACL/26/065511"}, {"id": "tx_ro_39030", "dealerId": "dlr_3461", "date": "2026-11-15", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #39030 • DN ACL/26/062817,ACL/26/062818,ACL/26/062819 • Muldhara trading", "orderId": 39030, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/062817,ACL/26/062818,ACL/26/062819"}, {"id": "tx_ro_38072", "dealerId": "dlr_5296", "date": "2026-11-10", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #38072 • DN ACL/26/061388,ACL/26/061389 • Ms Fatema traders", "orderId": 38072, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/061388,ACL/26/061389"}, {"id": "tx_ro_38055", "dealerId": "dlr_3461", "date": "2026-11-11", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #38055 • DN ACL/26/061676,ACL/26/061677 • Muldhara trading", "orderId": 38055, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/061676,ACL/26/061677"}, {"id": "tx_ro_37277", "dealerId": "dlr_3198", "date": "2026-10-30", "bags": 61, "rate": 530.0, "paid": 32330, "note": "Retail Order #37277 • DN ACL/26/058813 • Saleha construction and supplier", "orderId": 37277, "retailerId": "rtl_10650", "retailerShop": "Saleha construction and supplier", "orderType": "CASH", "dn": "ACL/26/058813"}, {"id": "tx_ro_37276", "dealerId": "dlr_5296", "date": "2026-10-31", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #37276 • DN ACL/26/059048 • Ms Fatema traders", "orderId": 37276, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/059048"}, {"id": "tx_ro_37072", "dealerId": "dlr_3028", "date": "2026-11-07", "bags": 400, "rate": 540.0, "paid": 216000, "note": "Retail Order #37072 • DN ACL/26/060705 • Star Marketing Corporation", "orderId": 37072, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/060705"}, {"id": "tx_ro_37066", "dealerId": "dlr_3461", "date": "2026-11-06", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #37066 • DN ACL/26/060549 • Muldhara trading", "orderId": 37066, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/060549"}, {"id": "tx_ro_37049", "dealerId": "dlr_3461", "date": "2026-11-06", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #37049 • DN ACL/26/060537 ACL/26/060538 • Muldhara trading", "orderId": 37049, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/060537 ACL/26/060538"}, {"id": "tx_ro_37033", "dealerId": "dlr_8351", "date": "2026-11-06", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #37033 • DN ACL/26/060546 • Noor Jahan Enterprise", "orderId": 37033, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/060546"}, {"id": "tx_ro_36401", "dealerId": "dlr_8341", "date": "2026-11-01", "bags": 400, "rate": 550.0, "paid": 220000, "note": "Retail Order #36401 • DN ACL/26/059495 • Subus traders", "orderId": 36401, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/059495"}, {"id": "tx_ro_36400", "dealerId": "dlr_3461", "date": "2026-11-03", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #36400 • DN ACL/26/059754 • Muldhara trading", "orderId": 36400, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/059754"}, {"id": "tx_ro_36398", "dealerId": "dlr_3461", "date": "2026-11-02", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #36398 • DN ACL/26/059663 • Muldhara trading", "orderId": 36398, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/059663"}, {"id": "tx_ro_36043", "dealerId": "dlr_3461", "date": "2026-11-01", "bags": 300, "rate": 530.0, "paid": 159000, "note": "Retail Order #36043 • DN ACL/26/059504 • Muldhara trading", "orderId": 36043, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/059504"}, {"id": "tx_ro_34858", "dealerId": "dlr_3028", "date": "2026-10-30", "bags": 340, "rate": 530.0, "paid": 180200, "note": "Retail Order #34858 • DN ACL/26/058811,ACL/26/058812 • Star Marketing Corporation", "orderId": 34858, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/058811,ACL/26/058812"}, {"id": "tx_ro_34855", "dealerId": "dlr_8351", "date": "2026-10-29", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #34855 • DN ACL/26/058737 • Noor Jahan Enterprise", "orderId": 34855, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/058737"}, {"id": "tx_ro_33988", "dealerId": "dlr_3461", "date": "2026-10-13", "bags": 530, "rate": 520.0, "paid": 275600, "note": "Retail Order #33988 • DN ACL/26/054784,ACL/26/054785 • Muldhara trading", "orderId": 33988, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/054784,ACL/26/054785"}, {"id": "tx_ro_33698", "dealerId": "dlr_5296", "date": "2026-10-26", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #33698 • DN ACL/26/057845 • Ms Fatema traders", "orderId": 33698, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/057845"}, {"id": "tx_ro_33697", "dealerId": "dlr_3461", "date": "2026-10-26", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #33697 • DN ACL/26/057670 • Muldhara trading", "orderId": 33697, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/057670"}, {"id": "tx_ro_33696", "dealerId": "dlr_3028", "date": "2026-10-21", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #33696 • DN ACL/26/056721,ACL/26/056722 • Star Marketing Corporation", "orderId": 33696, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/056721,ACL/26/056722"}, {"id": "tx_ro_33687", "dealerId": "dlr_3461", "date": "2026-10-21", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #33687 • DN ACL/26/056540,ACL/26/056541,ACL/26/056542 • Muldhara trading", "orderId": 33687, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/056540,ACL/26/056541,ACL/26/056542"}, {"id": "tx_ro_33035", "dealerId": "dlr_2780", "date": "2026-10-18", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #33035 • DN ACL/26/055951 • M/S Kashem traders", "orderId": 33035, "retailerId": "rtl_34720", "retailerShop": "M/S Kashem traders", "orderType": "CASH", "dn": "ACL/26/055951"}, {"id": "tx_ro_32536", "dealerId": "dlr_8341", "date": "2026-10-15", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #32536 • DN ACL/26/055345,ACL/26/055346,ACL/26/055347 • Subus traders", "orderId": 32536, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/055345,ACL/26/055346,ACL/26/055347"}, {"id": "tx_ro_32531", "dealerId": "dlr_8351", "date": "2026-10-15", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #32531 • DN ACL/26/055344 • Noor Jahan Enterprise", "orderId": 32531, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/055344"}, {"id": "tx_ro_32528", "dealerId": "dlr_3028", "date": "2026-10-16", "bags": 400, "rate": 525.0, "paid": 210000, "note": "Retail Order #32528 • DN ACL/26/055472 • Star Marketing Corporation", "orderId": 32528, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/055472"}, {"id": "tx_ro_32376", "dealerId": "dlr_3461", "date": "2026-10-14", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #32376 • DN ACL/26/054863 • Muldhara trading", "orderId": 32376, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/054863"}, {"id": "tx_ro_32242", "dealerId": "dlr_5296", "date": "2026-10-12", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #32242 • DN ACL/26/054549 • Ms Fatema traders", "orderId": 32242, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/054549"}, {"id": "tx_ro_32078", "dealerId": "dlr_3028", "date": "2026-10-12", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #32078 • DN ACL/26/054536,ACL/26/054537 • Star Marketing Corporation", "orderId": 32078, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/054536,ACL/26/054537"}, {"id": "tx_ro_31721", "dealerId": "dlr_2808", "date": "2026-10-09", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #31721 • DN ACL/26/053779 • M/S Nirman Enterprise", "orderId": 31721, "retailerId": "rtl_31943", "retailerShop": "M/S Nirman Enterprise", "orderType": "CASH", "dn": "ACL/26/053779"}, {"id": "tx_ro_31711", "dealerId": "dlr_3028", "date": "2026-10-09", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #31711 • DN ACL/26/053878 ACL/26/053879 • Star Marketing Corporation", "orderId": 31711, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/053878 ACL/26/053879"}, {"id": "tx_ro_31293", "dealerId": "dlr_2780", "date": "2026-10-08", "bags": 400, "rate": 520.0, "paid": 208000, "note": "Retail Order #31293 • DN ACL/26/053495 • M/S Kashem traders", "orderId": 31293, "retailerId": "rtl_34720", "retailerShop": "M/S Kashem traders", "orderType": "CASH", "dn": "ACL/26/053495"}, {"id": "tx_ro_31292", "dealerId": "dlr_8351", "date": "2026-10-07", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #31292 • DN ACL/26/053384 • Noor Jahan Enterprise", "orderId": 31292, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/053384"}, {"id": "tx_ro_31149", "dealerId": "dlr_5296", "date": "2026-10-07", "bags": 200, "rate": 540.0, "paid": 108000, "note": "Retail Order #31149 • DN ACL/26/053291 • Ms Fatema traders", "orderId": 31149, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/053291"}, {"id": "tx_ro_31061", "dealerId": "dlr_3461", "date": "2026-10-05", "bags": 530, "rate": 525.0, "paid": 278250, "note": "Retail Order #31061 • DN ACL/26/052992 • Muldhara trading", "orderId": 31061, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/052992"}, {"id": "tx_ro_31059", "dealerId": "dlr_3461", "date": "2026-10-04", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #31059 • DN ACL/26/052622 • Muldhara trading", "orderId": 31059, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/052622"}, {"id": "tx_ro_30988", "dealerId": "dlr_8290", "date": "2026-10-02", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #30988 • DN ACL/26/052338 • M/S Forhad Rexin & Supplayars", "orderId": 30988, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "ACL/26/052338"}, {"id": "tx_ro_30987", "dealerId": "dlr_3028", "date": "2026-10-01", "bags": 60, "rate": 550.0, "paid": 33000, "note": "Retail Order #30987 • DN ACL/26/052292 • Star Marketing Corporation", "orderId": 30987, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/052292"}, {"id": "tx_ro_30986", "dealerId": "dlr_8341", "date": "2026-10-01", "bags": 470, "rate": 530.0, "paid": 249100, "note": "Retail Order #30986 • DN ACL/26/052291 • Subus traders", "orderId": 30986, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/052291"}, {"id": "tx_ro_30985", "dealerId": "dlr_5296", "date": "2026-10-01", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #30985 • DN ACL/26/052287 • Ms Fatema traders", "orderId": 30985, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/052287"}, {"id": "tx_ro_29925", "dealerId": "dlr_2808", "date": "2026-09-30", "bags": 500, "rate": 520.0, "paid": 260000, "note": "Retail Order #29925 • DN ACL/26/052028 • M/S Nirman Enterprise", "orderId": 29925, "retailerId": "rtl_31943", "retailerShop": "M/S Nirman Enterprise", "orderType": "CASH", "dn": "ACL/26/052028"}, {"id": "tx_ro_29863", "dealerId": "dlr_2780", "date": "2026-09-15", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #29863 • DN ACL/26/048701 • M/S Kashem traders", "orderId": 29863, "retailerId": "rtl_34720", "retailerShop": "M/S Kashem traders", "orderType": "CASH", "dn": "ACL/26/048701"}, {"id": "tx_ro_29019", "dealerId": "dlr_2808", "date": "2026-09-22", "bags": 400, "rate": 520.0, "paid": 208000, "note": "Retail Order #29019 • DN ACL/26/050144 • M/S Nirman Enterprise", "orderId": 29019, "retailerId": "rtl_31943", "retailerShop": "M/S Nirman Enterprise", "orderType": "CASH", "dn": "ACL/26/050144"}, {"id": "tx_ro_29018", "dealerId": "dlr_2808", "date": "2026-09-19", "bags": 100, "rate": 520.0, "paid": 52000, "note": "Retail Order #29018 • DN ACL/26/049541 • M/S Nirman Enterprise", "orderId": 29018, "retailerId": "rtl_31943", "retailerShop": "M/S Nirman Enterprise", "orderType": "CASH", "dn": "ACL/26/049541"}, {"id": "tx_ro_28993", "dealerId": "dlr_2808", "date": "2026-09-21", "bags": 500, "rate": 520.0, "paid": 260000, "note": "Retail Order #28993 • DN ACL/26/049874 • M/S Bachchu Miah & Sons", "orderId": 28993, "retailerId": "rtl_34523", "retailerShop": "M/S Bachchu Miah & Sons", "orderType": "CASH", "dn": "ACL/26/049874"}, {"id": "tx_ro_28989", "dealerId": "dlr_2808", "date": "2026-09-22", "bags": 500, "rate": 520.0, "paid": 260000, "note": "Retail Order #28989 • DN ACL/26/050112 • M/S Bachchu Miah & Sons", "orderId": 28989, "retailerId": "rtl_34523", "retailerShop": "M/S Bachchu Miah & Sons", "orderType": "CASH", "dn": "ACL/26/050112"}, {"id": "tx_ro_28940", "dealerId": "dlr_2808", "date": "2026-09-22", "bags": 500, "rate": 520.0, "paid": 260000, "note": "Retail Order #28940 • DN ACL/26/050223 • M/S Bachchu Miah & Sons", "orderId": 28940, "retailerId": "rtl_34523", "retailerShop": "M/S Bachchu Miah & Sons", "orderType": "CASH", "dn": "ACL/26/050223"}, {"id": "tx_ro_28807", "dealerId": "dlr_8341", "date": "2026-09-26", "bags": 60, "rate": 550.0, "paid": 33000, "note": "Retail Order #28807 • DN ACL/26/050903 • Subus traders", "orderId": 28807, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/050903"}, {"id": "tx_ro_28805", "dealerId": "dlr_3028", "date": "2026-09-26", "bags": 340, "rate": 550.0, "paid": 187000, "note": "Retail Order #28805 • DN ACL/26/050902 • Star Marketing Corporation", "orderId": 28805, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/050902"}, {"id": "tx_ro_28561", "dealerId": "dlr_8341", "date": "2026-09-23", "bags": 200, "rate": 530.0, "paid": 106000, "note": "Retail Order #28561 • DN ACL/26/050423,ACL/26/050424 • Subus traders", "orderId": 28561, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/050423,ACL/26/050424"}, {"id": "tx_ro_28560", "dealerId": "dlr_3028", "date": "2026-09-23", "bags": 200, "rate": 520.0, "paid": 104000, "note": "Retail Order #28560 • DN ACL/26/050427 • Star Marketing Corporation", "orderId": 28560, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/050427"}, {"id": "tx_ro_28234", "dealerId": "dlr_3461", "date": "2026-09-23", "bags": 530, "rate": 520.0, "paid": 275600, "note": "Retail Order #28234 • DN ACL/26/050282 ACL/26/050283 • Muldhara trading", "orderId": 28234, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/050282 ACL/26/050283"}, {"id": "tx_ro_27438", "dealerId": "dlr_3461", "date": "2026-09-17", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #27438 • DN ACL/26/049114 • Muldhara trading", "orderId": 27438, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/049114"}, {"id": "tx_ro_27056", "dealerId": "dlr_8341", "date": "2026-09-14", "bags": 200, "rate": 530.0, "paid": 106000, "note": "Retail Order #27056 • DN ACL/26/048449,ACL/26/048450 • Subus traders", "orderId": 27056, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/048449,ACL/26/048450"}, {"id": "tx_ro_27005", "dealerId": "dlr_3461", "date": "2026-09-13", "bags": 530, "rate": 520.0, "paid": 275600, "note": "Retail Order #27005 • DN ACL/26/048281 • Muldhara trading", "orderId": 27005, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/048281"}, {"id": "tx_ro_26942", "dealerId": "dlr_5296", "date": "2026-09-13", "bags": 530, "rate": 520.0, "paid": 275600, "note": "Retail Order #26942 • DN ACL/26/048266 • Ms Fatema traders", "orderId": 26942, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/048266"}, {"id": "tx_ro_26907", "dealerId": "dlr_3461", "date": "2026-09-12", "bags": 230, "rate": 525.0, "paid": 120750, "note": "Retail Order #26907 • DN ACL/26/047988 • Ms Rahman traders", "orderId": 26907, "retailerId": "rtl_10683", "retailerShop": "Ms Rahman traders", "orderType": "CASH", "dn": "ACL/26/047988"}, {"id": "tx_ro_26906", "dealerId": "dlr_3461", "date": "2026-09-12", "bags": 300, "rate": 520.0, "paid": 156000, "note": "Retail Order #26906 • DN ACL/26/047988 • Ms mohua traders", "orderId": 26906, "retailerId": "rtl_10712", "retailerShop": "Ms mohua traders", "orderType": "CASH", "dn": "ACL/26/047988"}, {"id": "tx_ro_26905", "dealerId": "dlr_3028", "date": "2026-09-10", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #26905 • DN ACL/26/047774 • Star Marketing Corporation", "orderId": 26905, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/047774"}, {"id": "tx_ro_26162", "dealerId": "dlr_3461", "date": "2026-09-07", "bags": 530, "rate": 525.0, "paid": 278250, "note": "Retail Order #26162 • DN ACL/26/046906 • Muldhara trading", "orderId": 26162, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/046906"}, {"id": "tx_ro_26160", "dealerId": "dlr_2887", "date": "2026-09-06", "bags": 400, "rate": 540.0, "paid": 216000, "note": "Retail Order #26160 • DN ACL/26/046900, ACL/26/046901, ACL/26/046902 • M/S NABIHA TRADERS", "orderId": 26160, "retailerId": "rtl_34472", "retailerShop": "M/S NABIHA TRADERS", "orderType": "CASH", "dn": "ACL/26/046900, ACL/26/046901, ACL/26/046902"}, {"id": "tx_ro_26159", "dealerId": "dlr_3461", "date": "2026-09-02", "bags": 400, "rate": 520.0, "paid": 208000, "note": "Retail Order #26159 • DN ACL/26/046145 • Muldhara trading", "orderId": 26159, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/046145"}, {"id": "tx_ro_26158", "dealerId": "dlr_2887", "date": "2026-09-01", "bags": 300, "rate": 530.0, "paid": 159000, "note": "Retail Order #26158 • DN ACL/26/045885 • M/S NABIHA TRADERS", "orderId": 26158, "retailerId": "rtl_34472", "retailerShop": "M/S NABIHA TRADERS", "orderType": "CASH", "dn": "ACL/26/045885"}, {"id": "tx_ro_25202", "dealerId": "dlr_2808", "date": "2026-08-23", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #25202 • DN ACL/26/043690 • M/S Bachchu Miah & Sons", "orderId": 25202, "retailerId": "rtl_34523", "retailerShop": "M/S Bachchu Miah & Sons", "orderType": "CASH", "dn": "ACL/26/043690"}, {"id": "tx_ro_25170", "dealerId": "dlr_2808", "date": "2026-08-21", "bags": 500, "rate": 520.0, "paid": 260000, "note": "Retail Order #25170 • DN ACL/26/043255 ACL/26/043256 • M/S Bachchu Miah & Sons", "orderId": 25170, "retailerId": "rtl_34523", "retailerShop": "M/S Bachchu Miah & Sons", "orderType": "CASH", "dn": "ACL/26/043255 ACL/26/043256"}, {"id": "tx_ro_25038", "dealerId": "dlr_2808", "date": "2026-08-14", "bags": 500, "rate": 520.0, "paid": 260000, "note": "Retail Order #25038 • DN ACL/26/042314 • M/S Nirman Enterprise", "orderId": 25038, "retailerId": "rtl_31943", "retailerShop": "M/S Nirman Enterprise", "orderType": "CASH", "dn": "ACL/26/042314"}, {"id": "tx_ro_25025", "dealerId": "dlr_2808", "date": "2026-08-31", "bags": 500, "rate": 520.0, "paid": 260000, "note": "Retail Order #25025 • DN ACL/26/045781 ACL/26/045782 • M/S Nirman Enterprise", "orderId": 25025, "retailerId": "rtl_31943", "retailerShop": "M/S Nirman Enterprise", "orderType": "CASH", "dn": "ACL/26/045781 ACL/26/045782"}, {"id": "tx_ro_24460", "dealerId": "dlr_2887", "date": "2026-08-26", "bags": 500, "rate": 530.0, "paid": 265000, "note": "Retail Order #24460 • DN ACL/26/044496 • M/S NABIHA TRADERS", "orderId": 24460, "retailerId": "rtl_34472", "retailerShop": "M/S NABIHA TRADERS", "orderType": "CASH", "dn": "ACL/26/044496"}, {"id": "tx_ro_24458", "dealerId": "dlr_2887", "date": "2026-08-12", "bags": 200, "rate": 530.0, "paid": 106000, "note": "Retail Order #24458 • DN ACL/26/041967 • M/S NABIHA TRADERS", "orderId": 24458, "retailerId": "rtl_34472", "retailerShop": "M/S NABIHA TRADERS", "orderType": "CASH", "dn": "ACL/26/041967"}, {"id": "tx_ro_24272", "dealerId": "dlr_8290", "date": "2026-08-30", "bags": 30, "rate": 540.0, "paid": 16200, "note": "Retail Order #24272 • DN ACL/26/045309 • M/S Forhad Rexin & Supplayars", "orderId": 24272, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "ACL/26/045309"}, {"id": "tx_ro_23898", "dealerId": "dlr_8290", "date": "2026-08-26", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #23898 • DN ACL/26/044457 • M/S Forhad Rexin & Supplayars", "orderId": 23898, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "ACL/26/044457"}, {"id": "tx_ro_23891", "dealerId": "dlr_3028", "date": "2026-08-28", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #23891 • DN ACL/26/045010 • Star Marketing Corporation", "orderId": 23891, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/045010"}, {"id": "tx_ro_23210", "dealerId": "dlr_5296", "date": "2026-08-24", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #23210 • DN ACL/26/044153 • Ms Fatema traders", "orderId": 23210, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/044153"}, {"id": "tx_ro_23205", "dealerId": "dlr_8351", "date": "2026-08-23", "bags": 540, "rate": 540.0, "paid": 291600, "note": "Retail Order #23205 • DN ACL/26/043689 • Noor Jahan Enterprise", "orderId": 23205, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/043689"}, {"id": "tx_ro_22955", "dealerId": "dlr_3461", "date": "2026-08-23", "bags": 530, "rate": 525.0, "paid": 278250, "note": "Retail Order #22955 • DN ACL/26/043812 • Muldhara trading", "orderId": 22955, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/043812"}, {"id": "tx_ro_22953", "dealerId": "dlr_8341", "date": "2026-08-23", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #22953 • DN ACL/26/043800 • Subus traders", "orderId": 22953, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/043800"}, {"id": "tx_ro_22952", "dealerId": "dlr_3461", "date": "2026-08-22", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #22952 • DN ACL/26/043536 • Muldhara trading", "orderId": 22952, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/043536"}, {"id": "tx_ro_22047", "dealerId": "dlr_3461", "date": "2026-08-15", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #22047 • DN ACL/26/042556 • Muldhara trading", "orderId": 22047, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/042556"}, {"id": "tx_ro_21810", "dealerId": "dlr_3028", "date": "2026-08-13", "bags": 500, "rate": 530.0, "paid": 265000, "note": "Retail Order #21810 • DN ACL/26/042076 • Star Marketing Corporation", "orderId": 21810, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/042076"}, {"id": "tx_ro_21806", "dealerId": "dlr_3461", "date": "2026-08-09", "bags": 100, "rate": 520.0, "paid": 52000, "note": "Retail Order #21806 • DN ACL/26/041325 • Ms abir enterprise", "orderId": 21806, "retailerId": "rtl_10683", "retailerShop": "Ms abir enterprise", "orderType": "CASH", "dn": "ACL/26/041325"}, {"id": "tx_ro_21804", "dealerId": "dlr_3461", "date": "2026-08-09", "bags": 130, "rate": 520.0, "paid": 67600, "note": "Retail Order #21804 • DN ACL/26/041325 • Muldhara trading", "orderId": 21804, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/041325"}, {"id": "tx_ro_21803", "dealerId": "dlr_3461", "date": "2026-08-09", "bags": 300, "rate": 520.0, "paid": 156000, "note": "Retail Order #21803 • DN ACL/26/041325 • Ms mohua traders", "orderId": 21803, "retailerId": "rtl_10683", "retailerShop": "Ms mohua traders", "orderType": "CASH", "dn": "ACL/26/041325"}, {"id": "tx_ro_21802", "dealerId": "dlr_8341", "date": "2026-08-09", "bags": 300, "rate": 535.0, "paid": 160500, "note": "Retail Order #21802 • DN ACL/26/041331 • Subus traders", "orderId": 21802, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/041331"}, {"id": "tx_ro_21794", "dealerId": "dlr_3028", "date": "2026-08-09", "bags": 200, "rate": 530.0, "paid": 106000, "note": "Retail Order #21794 • DN ACL/26/041332 • Star Marketing Corporation", "orderId": 21794, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/041332"}, {"id": "tx_ro_21788", "dealerId": "dlr_8290", "date": "2026-08-05", "bags": 470, "rate": 520.0, "paid": 244400, "note": "Retail Order #21788 • DN ACL/26/040776 • M/S Forhad Rexin & Supplayars", "orderId": 21788, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "ACL/26/040776"}, {"id": "tx_ro_21724", "dealerId": "dlr_8351", "date": "2026-08-05", "bags": 50, "rate": 540.0, "paid": 27000, "note": "Retail Order #21724 • DN ACL/26/040653 • Noor Jahan Enterprise", "orderId": 21724, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/040653"}, {"id": "tx_ro_21722", "dealerId": "dlr_3461", "date": "2026-08-04", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #21722 • DN ACL/26/040491 • Muldhara trading", "orderId": 21722, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/040491"}, {"id": "tx_ro_21720", "dealerId": "dlr_8290", "date": "2026-08-01", "bags": 530, "rate": 525.0, "paid": 278250, "note": "Retail Order #21720 • DN ACL/26/039998 ACL/26/040001 • M/S Forhad Rexin & Supplayars", "orderId": 21720, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "ACL/26/039998 ACL/26/040001"}, {"id": "tx_ro_19901", "dealerId": "dlr_8290", "date": "2026-07-31", "bags": 530, "rate": 550.0, "paid": 291500, "note": "Retail Order #19901 • DN ACL/26/039998 ACL/26/040001 • M/S Forhad Rexin & Supplayars", "orderId": 19901, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "ACL/26/039998 ACL/26/040001"}, {"id": "tx_ro_19465", "dealerId": "dlr_5296", "date": "2026-07-31", "bags": 200, "rate": 550.0, "paid": 110000, "note": "Retail Order #19465 • DN ACL/26/039729 • Ms Fatema traders", "orderId": 19465, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/039729"}, {"id": "tx_ro_19459", "dealerId": "dlr_8341", "date": "2026-07-31", "bags": 200, "rate": 550.0, "paid": 110000, "note": "Retail Order #19459 • DN ACL/26/039730 • Subus traders", "orderId": 19459, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/039730"}, {"id": "tx_ro_19301", "dealerId": "dlr_3028", "date": "2026-07-29", "bags": 400, "rate": 568.75, "paid": 227500, "note": "Retail Order #19301 • DN ACL/26/039129 ACL/26/039130 • Star Marketing Corporation", "orderId": 19301, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/039129 ACL/26/039130"}, {"id": "tx_ro_19299", "dealerId": "dlr_3461", "date": "2026-07-30", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #19299 • DN ACL/26/039428 • Muldhara trading", "orderId": 19299, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/039428"}, {"id": "tx_ro_18645", "dealerId": "dlr_8341", "date": "2026-07-26", "bags": 530, "rate": 550.0, "paid": 291500, "note": "Retail Order #18645 • DN ACL/26/038452 • Subus traders", "orderId": 18645, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/038452"}, {"id": "tx_ro_18530", "dealerId": "dlr_3028", "date": "2026-07-25", "bags": 400, "rate": 555.0, "paid": 222000, "note": "Retail Order #18530 • DN ACL/26/038299, ACL/26/038300, ACL/26/038303 • Star Marketing Corporation", "orderId": 18530, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/038299, ACL/26/038300, ACL/26/038303"}, {"id": "tx_ro_18307", "dealerId": "dlr_8351", "date": "2026-07-23", "bags": 540, "rate": 550.0, "paid": 297000, "note": "Retail Order #18307 • DN ACL/26/037964 • Noor Jahan Enterprise", "orderId": 18307, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/037964"}, {"id": "tx_ro_18304", "dealerId": "dlr_8351", "date": "2026-07-24", "bags": 250, "rate": 540.0, "paid": 135000, "note": "Retail Order #18304 • DN ACL/26/038072 • Noor Jahan Enterprise", "orderId": 18304, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/038072"}, {"id": "tx_ro_18295", "dealerId": "dlr_3461", "date": "2026-07-23", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #18295 • DN ACL/26/037961 • Muldhara trading", "orderId": 18295, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/037961"}, {"id": "tx_ro_18290", "dealerId": "dlr_3028", "date": "2026-07-21", "bags": 500, "rate": 550.0, "paid": 275000, "note": "Retail Order #18290 • DN ACL/26/037569 • Star Marketing Corporation", "orderId": 18290, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/037569"}, {"id": "tx_ro_17647", "dealerId": "dlr_3028", "date": "2026-07-17", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #17647 • DN ACL/26/036658 • Star Marketing Corporation", "orderId": 17647, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/036658"}, {"id": "tx_ro_17645", "dealerId": "dlr_3461", "date": "2026-07-15", "bags": 540, "rate": 541.1111, "paid": 292200, "note": "Retail Order #17645 • DN ACL/26/036336, ACL/26/036337, ACL/26/036338, ACL/26/036339 • Muldhara trading", "orderId": 17645, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/036336, ACL/26/036337, ACL/26/036338, ACL/26/036339"}, {"id": "tx_ro_17321", "dealerId": "dlr_5296", "date": "2026-07-15", "bags": 540, "rate": 430.0, "paid": 232200, "note": "Retail Order #17321 • DN ACL/26/036361 ACL/26/036362 • Ms Fatema traders", "orderId": 17321, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "ACL/26/036361 ACL/26/036362"}, {"id": "tx_ro_16963", "dealerId": "dlr_8351", "date": "2026-07-13", "bags": 540, "rate": 525.0, "paid": 283500, "note": "Retail Order #16963 • DN ACL/26/035982 • Noor Jahan Enterprise", "orderId": 16963, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/035982"}, {"id": "tx_ro_16797", "dealerId": "dlr_3461", "date": "2026-07-07", "bags": 530, "rate": 541.3208, "paid": 286900, "note": "Retail Order #16797 • DN ACL/26/035046, ACL/26/035047 • Muldhara trading", "orderId": 16797, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/035046, ACL/26/035047"}, {"id": "tx_ro_16793", "dealerId": "dlr_3461", "date": "2026-07-08", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #16793 • DN ACL/26/035168, ACL/26/035169, ACL/26/035170 • Muldhara trading", "orderId": 16793, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/035168, ACL/26/035169, ACL/26/035170"}, {"id": "tx_ro_16594", "dealerId": "dlr_8341", "date": "2026-07-09", "bags": 230, "rate": 550.0, "paid": 126500, "note": "Retail Order #16594 • DN ACL/26/035485 • Subus traders", "orderId": 16594, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/035485"}, {"id": "tx_ro_16524", "dealerId": "dlr_3028", "date": "2026-07-09", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #16524 • DN ACL/26/035351 • Star Marketing Corporation", "orderId": 16524, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/035351"}, {"id": "tx_ro_16305", "dealerId": "dlr_3198", "date": "2026-07-06", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #16305 • DN ACL/26/034842 • Saleha construction and supplier", "orderId": 16305, "retailerId": "rtl_10650", "retailerShop": "Saleha construction and supplier", "orderType": "CASH", "dn": "ACL/26/034842"}, {"id": "tx_ro_16302", "dealerId": "dlr_8351", "date": "2026-07-07", "bags": 540, "rate": 525.0, "paid": 283500, "note": "Retail Order #16302 • DN ACL/26/034942 • Noor Jahan Enterprise", "orderId": 16302, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "ACL/26/034942"}, {"id": "tx_ro_16187", "dealerId": "dlr_3461", "date": "2026-07-04", "bags": 530, "rate": 525.0, "paid": 278250, "note": "Retail Order #16187 • DN ACL/26/034485 • Muldhara trading", "orderId": 16187, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/034485"}, {"id": "tx_ro_16183", "dealerId": "dlr_3461", "date": "2026-07-03", "bags": 530, "rate": 525.0, "paid": 278250, "note": "Retail Order #16183 • DN ACL/26/034186 • Muldhara trading", "orderId": 16183, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/034186"}, {"id": "tx_ro_16182", "dealerId": "dlr_3461", "date": "2026-07-01", "bags": 530, "rate": 525.0, "paid": 278250, "note": "Retail Order #16182 • DN ACL/26/033930 • Muldhara trading", "orderId": 16182, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/033930"}, {"id": "tx_ro_16175", "dealerId": "dlr_8341", "date": "2026-07-05", "bags": 300, "rate": 530.0, "paid": 159000, "note": "Retail Order #16175 • DN ACL/26/034512,ACL/26/034513,ACL/26/034514,ACL/26/034515 • Subus traders", "orderId": 16175, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/034512,ACL/26/034513,ACL/26/034514,ACL/26/034515"}, {"id": "tx_ro_15762", "dealerId": "dlr_3028", "date": "2026-06-29", "bags": 425, "rate": 530.0, "paid": 225250, "note": "Retail Order #15762 • DN ACL/26/033464, ACL/26/033468, ACL/26/033469, ACL/26/033470 • Star Marketing Corporation", "orderId": 15762, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "ACL/26/033464, ACL/26/033468, ACL/26/033469, ACL/26/033470"}, {"id": "tx_ro_15754", "dealerId": "dlr_3461", "date": "2026-06-28", "bags": 530, "rate": 535.6604, "paid": 283900, "note": "Retail Order #15754 • DN ACL/26/033308 ACL/26/033309 • Muldhara trading", "orderId": 15754, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/033308 ACL/26/033309"}, {"id": "tx_ro_15725", "dealerId": "dlr_3461", "date": "2026-06-23", "bags": 530, "rate": 542.6415, "paid": 287600, "note": "Retail Order #15725 • DN ACL/26/032297, ACL/26/032298 • Muldhara trading", "orderId": 15725, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/032297, ACL/26/032298"}, {"id": "tx_ro_15724", "dealerId": "dlr_8341", "date": "2026-06-22", "bags": 300, "rate": 530.0, "paid": 159000, "note": "Retail Order #15724 • DN ACL/26/031912 • Subus traders", "orderId": 15724, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/031912"}, {"id": "tx_ro_15721", "dealerId": "dlr_8341", "date": "2026-06-14", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #15721 • DN ACL/26/030192 • Subus traders", "orderId": 15721, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "ACL/26/030192"}, {"id": "tx_ro_15256", "dealerId": "dlr_3198", "date": "2026-06-30", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #15256 • DN N/A • Saleha construction and supplier", "orderId": 15256, "retailerId": "rtl_10650", "retailerShop": "Saleha construction and supplier", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15251", "dealerId": "dlr_2780", "date": "2026-06-28", "bags": 400, "rate": 540.0, "paid": 216000, "note": "Retail Order #15251 • DN N/A • M/S Shipon Traders", "orderId": 15251, "retailerId": "rtl_2034", "retailerShop": "M/S Shipon Traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15250", "dealerId": "dlr_3028", "date": "2026-06-26", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #15250 • DN N/A • Star Marketing Corporation", "orderId": 15250, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15249", "dealerId": "dlr_3461", "date": "2026-06-25", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #15249 • DN N/A • Muldhara trading", "orderId": 15249, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15248", "dealerId": "dlr_8290", "date": "2026-06-25", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #15248 • DN N/A • M/S Forhad Rexin & Supplayars", "orderId": 15248, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15219", "dealerId": "dlr_8290", "date": "2026-06-16", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #15219 • DN N/A • M/S Forhad Rexin & Supplayars", "orderId": 15219, "retailerId": "rtl_32736", "retailerShop": "M/S Forhad Rexin & Supplayars", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15203", "dealerId": "dlr_3028", "date": "2026-06-13", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #15203 • DN N/A • Star Marketing Corporation", "orderId": 15203, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15198", "dealerId": "dlr_3028", "date": "2026-06-11", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #15198 • DN N/A • Star Marketing Corporation", "orderId": 15198, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15195", "dealerId": "dlr_5296", "date": "2026-06-11", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #15195 • DN N/A • Ms Fatema traders", "orderId": 15195, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_15191", "dealerId": "dlr_8351", "date": "2026-06-10", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #15191 • DN N/A • Noor Jahan Enterprise", "orderId": 15191, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_12400", "dealerId": "dlr_5296", "date": "2026-06-21", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #12400 • DN N/A • Ms Fatema traders", "orderId": 12400, "retailerId": "rtl_10859", "retailerShop": "Ms Fatema traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_12387", "dealerId": "dlr_8351", "date": "2026-06-21", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #12387 • DN N/A • Noor Jahan Enterprise", "orderId": 12387, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_12386", "dealerId": "dlr_3028", "date": "2026-06-21", "bags": 400, "rate": 540.0, "paid": 216000, "note": "Retail Order #12386 • DN N/A • Star Marketing Corporation", "orderId": 12386, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_11770", "dealerId": "dlr_3461", "date": "2026-06-16", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #11770 • DN ACL/26/034485 • Muldhara trading", "orderId": 11770, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "ACL/26/034485"}, {"id": "tx_ro_11768", "dealerId": "dlr_8341", "date": "2026-06-16", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #11768 • DN N/A • Subus traders", "orderId": 11768, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_11764", "dealerId": "dlr_8341", "date": "2026-06-16", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #11764 • DN N/A • Subus traders", "orderId": 11764, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_11762", "dealerId": "dlr_3461", "date": "2026-06-16", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #11762 • DN N/A • Muldhara trading", "orderId": 11762, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_10533", "dealerId": "dlr_8351", "date": "2026-06-03", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #10533 • DN N/A • Noor Jahan Enterprise", "orderId": 10533, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9762", "dealerId": "dlr_3028", "date": "2026-05-26", "bags": 443, "rate": 520.0, "paid": 230360, "note": "Retail Order #9762 • DN N/A • Star Marketing Corporation", "orderId": 9762, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9761", "dealerId": "dlr_3028", "date": "2026-05-26", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #9761 • DN N/A • Star Marketing Corporation", "orderId": 9761, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9759", "dealerId": "dlr_8341", "date": "2026-05-26", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #9759 • DN N/A • Subus traders", "orderId": 9759, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9758", "dealerId": "dlr_8341", "date": "2026-05-26", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #9758 • DN N/A • Subus traders", "orderId": 9758, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9484", "dealerId": "dlr_8351", "date": "2026-05-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #9484 • DN N/A • Noor Jahan Enterprise", "orderId": 9484, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9148", "dealerId": "dlr_3028", "date": "2026-05-19", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #9148 • DN N/A • Star Marketing Corporation", "orderId": 9148, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9147", "dealerId": "dlr_8351", "date": "2026-05-19", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #9147 • DN N/A • Noor Jahan Enterprise", "orderId": 9147, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9146", "dealerId": "dlr_8351", "date": "2026-05-19", "bags": 500, "rate": 530.0, "paid": 265000, "note": "Retail Order #9146 • DN N/A • Noor Jahan Enterprise", "orderId": 9146, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9145", "dealerId": "dlr_8351", "date": "2026-05-19", "bags": 500, "rate": 530.0, "paid": 265000, "note": "Retail Order #9145 • DN N/A • Noor Jahan Enterprise", "orderId": 9145, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_9046", "dealerId": "dlr_3461", "date": "2026-05-16", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #9046 • DN N/A • Muldhara trading", "orderId": 9046, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_8993", "dealerId": "dlr_3028", "date": "2026-05-16", "bags": 530, "rate": 535.6604, "paid": 283900, "note": "Retail Order #8993 • DN N/A • Star Marketing Corporation", "orderId": 8993, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_8986", "dealerId": "dlr_8341", "date": "2026-05-16", "bags": 500, "rate": 530.0, "paid": 265000, "note": "Retail Order #8986 • DN N/A • Subus traders", "orderId": 8986, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_8474", "dealerId": "dlr_8351", "date": "2026-05-13", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #8474 • DN N/A • Noor Jahan Enterprise", "orderId": 8474, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_8339", "dealerId": "dlr_3028", "date": "2026-05-12", "bags": 443, "rate": 532.2573, "paid": 235790, "note": "Retail Order #8339 • DN N/A • Star Marketing Corporation", "orderId": 8339, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_8338", "dealerId": "dlr_3028", "date": "2026-05-12", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #8338 • DN N/A • Star Marketing Corporation", "orderId": 8338, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_8337", "dealerId": "dlr_3028", "date": "2026-05-12", "bags": 540, "rate": 525.0, "paid": 283500, "note": "Retail Order #8337 • DN N/A • Star Marketing Corporation", "orderId": 8337, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_7595", "dealerId": "dlr_3461", "date": "2026-05-06", "bags": 530, "rate": 530.0, "paid": 280900, "note": "Retail Order #7595 • DN N/A • Muldhara trading", "orderId": 7595, "retailerId": "rtl_10683", "retailerShop": "Muldhara trading", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_7505", "dealerId": "dlr_8351", "date": "2026-05-05", "bags": 530, "rate": 534.9057, "paid": 283500, "note": "Retail Order #7505 • DN N/A • Noor Jahan Enterprise", "orderId": 7505, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_7438", "dealerId": "dlr_8351", "date": "2026-05-05", "bags": 500, "rate": 540.0, "paid": 270000, "note": "Retail Order #7438 • DN N/A • Noor Jahan Enterprise", "orderId": 7438, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_7255", "dealerId": "dlr_8341", "date": "2026-05-03", "bags": 500, "rate": 530.0, "paid": 265000, "note": "Retail Order #7255 • DN N/A • Subus traders", "orderId": 7255, "retailerId": "rtl_33573", "retailerShop": "Subus traders", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_6879", "dealerId": "dlr_8351", "date": "2026-04-29", "bags": 540, "rate": 530.0, "paid": 286200, "note": "Retail Order #6879 • DN N/A • Noor Jahan Enterprise", "orderId": 6879, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_6878", "dealerId": "dlr_8351", "date": "2026-04-29", "bags": 530, "rate": 540.0, "paid": 286200, "note": "Retail Order #6878 • DN N/A • Noor Jahan Enterprise", "orderId": 6878, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5906", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5906 • DN N/A • Noor Jahan Enterprise", "orderId": 5906, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5905", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5905 • DN N/A • Noor Jahan Enterprise", "orderId": 5905, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5904", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5904 • DN N/A • Noor Jahan Enterprise", "orderId": 5904, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5903", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5903 • DN N/A • Noor Jahan Enterprise", "orderId": 5903, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5902", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5902 • DN N/A • Noor Jahan Enterprise", "orderId": 5902, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5901", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5901 • DN N/A • Noor Jahan Enterprise", "orderId": 5901, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5900", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5900 • DN N/A • Noor Jahan Enterprise", "orderId": 5900, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5899", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5899 • DN N/A • Noor Jahan Enterprise", "orderId": 5899, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5898", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5898 • DN N/A • Noor Jahan Enterprise", "orderId": 5898, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5896", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5896 • DN N/A • Noor Jahan Enterprise", "orderId": 5896, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5895", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5895 • DN N/A • Noor Jahan Enterprise", "orderId": 5895, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5894", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5894 • DN N/A • Noor Jahan Enterprise", "orderId": 5894, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_5893", "dealerId": "dlr_8351", "date": "2026-04-21", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #5893 • DN N/A • Noor Jahan Enterprise", "orderId": 5893, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_4997", "dealerId": "dlr_3028", "date": "2026-04-12", "bags": 300, "rate": 530.0, "paid": 159000, "note": "Retail Order #4997 • DN N/A • Star Marketing Corporation", "orderId": 4997, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_4996", "dealerId": "dlr_3028", "date": "2026-04-12", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #4996 • DN N/A • Star Marketing Corporation", "orderId": 4996, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_4995", "dealerId": "dlr_3028", "date": "2026-04-12", "bags": 400, "rate": 530.0, "paid": 212000, "note": "Retail Order #4995 • DN N/A • Star Marketing Corporation", "orderId": 4995, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_4994", "dealerId": "dlr_8351", "date": "2026-04-12", "bags": 500, "rate": 525.0, "paid": 262500, "note": "Retail Order #4994 • DN N/A • Noor Jahan Enterprise", "orderId": 4994, "retailerId": "rtl_33596", "retailerShop": "Noor Jahan Enterprise", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_4992", "dealerId": "dlr_3028", "date": "2026-04-12", "bags": 500, "rate": 530.0, "paid": 265000, "note": "Retail Order #4992 • DN N/A • Star Marketing Corporation", "orderId": 4992, "retailerId": "rtl_2047", "retailerShop": "Star Marketing Corporation", "orderType": "CASH", "dn": "N/A"}, {"id": "tx_ro_2936", "dealerId": "dlr_2808", "date": "2026-03-31", "bags": 530, "rate": 500.0, "paid": 0, "note": "Retail Order #2936 • DN ACL/26/020144 • M/S Bachchu Miah & Sons", "orderId": 2936, "retailerId": "rtl_34523", "retailerShop": "M/S Bachchu Miah & Sons", "orderType": "CREDIT", "dn": "ACL/26/020144"}];
+  const NOAKHALI1_RETAIL_ORDERS = [];
 
-  function seedNoakhaliRetailOrders() { return; // web build: data comes from cloud
-    if (appState.seedNoakhaliRetailOrdersV4) return false;
-    if (!Array.isArray(appState.transactions)) appState.transactions = [];
-    /* v4 (30 Nov 2026): orders #41409 (Rabeya, 50 bags) and #41408 (Dream
-       house, 8 bags) added under dealer Star Marketing; drop any
-       previously copied retail orders and load the set including them.
-       Manual entries are untouched. */
-    appState.transactions = appState.transactions.filter(t => !(t.id || "").startsWith("tx_ro_"));
-    NOAKHALI1_RETAIL_ORDERS.forEach(o => appState.transactions.push({ ...o }));
-    appState.seedNoakhaliRetailOrders = true;
-    appState.seedNoakhaliRetailOrdersV2 = true;
-    appState.seedNoakhaliRetailOrdersV3 = true;
-    appState.seedNoakhaliRetailOrdersV4 = true;
-    return true;
-  }
+  function seedNoakhaliRetailOrders() { return; }
 
 
   /* Kawsar Hamid (Sr. ME, 017390, Noakhali-1) November 2026 sales targets,
@@ -2366,19 +2467,9 @@
      bags includes 'Projected Party' 3,300 (no dealer record, not set).
      Only fills in missing/zero entries — never overwrites a target the
      user already typed. */
-  const NOAKHALI1_TARGETS_NOV2026 = {"dlr_3461": 2000, "dlr_3028": 1000, "dlr_3198": 1000, "dlr_8290": 1000, "dlr_2780": 1200, "dlr_8341": 1000, "dlr_8351": 500, "dlr_2887": 500, "dlr_2808": 2000, "dlr_5296": 1000};
+  const NOAKHALI1_TARGETS_NOV2026 = {};
 
-  function seedNoakhaliTargetsNov2026() { return; // web build: data comes from cloud
-    if (appState.seedNoakhaliTargetsNov2026) return false;
-    if (!appState.targets || typeof appState.targets !== "object") appState.targets = {};
-    if (!appState.targets["2026-11"]) appState.targets["2026-11"] = {};
-    const m = appState.targets["2026-11"];
-    Object.keys(NOAKHALI1_TARGETS_NOV2026).forEach(id => {
-      if (!Number(m[id] || 0)) m[id] = NOAKHALI1_TARGETS_NOV2026[id];
-    });
-    appState.seedNoakhaliTargetsNov2026 = true;
-    return true;
-  }
+  function seedNoakhaliTargetsNov2026() { return; }
 
   /* Kawsar Hamid (Sr. ME, 017390, Noakhali-1) December 2026 sales targets,
      from the 'Market Target' sheet (file '10._Target_December___Chandpur_Zone',
@@ -2390,19 +2481,9 @@
      Change vs November: Ma Metal (Begumganj) 2,000 -> 3,000; all other
      dealers unchanged. Only fills in missing/zero entries — never
      overwrites a target the user already typed. */
-  const NOAKHALI1_TARGETS_DEC2026 = {"dlr_3461": 2000, "dlr_3028": 1000, "dlr_3198": 1000, "dlr_8290": 1000, "dlr_2780": 1200, "dlr_8341": 1000, "dlr_8351": 500, "dlr_2887": 500, "dlr_2808": 3000, "dlr_5296": 1000};
+  const NOAKHALI1_TARGETS_DEC2026 = {};
 
-  function seedNoakhaliTargetsDec2026() { return; // web build: data comes from cloud
-    if (appState.seedNoakhaliTargetsDec2026) return false;
-    if (!appState.targets || typeof appState.targets !== "object") appState.targets = {};
-    if (!appState.targets["2026-12"]) appState.targets["2026-12"] = {};
-    const m = appState.targets["2026-12"];
-    Object.keys(NOAKHALI1_TARGETS_DEC2026).forEach(id => {
-      if (!Number(m[id] || 0)) m[id] = NOAKHALI1_TARGETS_DEC2026[id];
-    });
-    appState.seedNoakhaliTargetsDec2026 = true;
-    return true;
-  }
+  function seedNoakhaliTargetsDec2026() { return; }
 
   /* Remove the old demo/sample records (dlr_1-4, con_1-2, tx_1-5, cly_1-2
      and any targets set for the demo dealers) from existing saved state. */
